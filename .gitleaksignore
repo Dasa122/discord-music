@@ -1,0 +1,5 @@
+# gitleaks false positives.
+# apps/bot/src/config.test.ts:28 uses a deliberately fake, sequential-digit
+# guild id ("123456789012345678") to test env-var trimming. A Discord client
+# or guild id is a public identifier, not a credential.
+b88fcb01da4acbc7590597d6cda7aee797b5101e:apps/bot/src/config.test.ts:discord-client-id:28
