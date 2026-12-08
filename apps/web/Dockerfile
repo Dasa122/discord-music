@@ -9,6 +9,7 @@ COPY package.json bun.lock ./
 COPY apps/bot/package.json ./apps/bot/package.json
 COPY apps/web/package.json ./apps/web/package.json
 COPY packages/shared/package.json ./packages/shared/package.json
+COPY patches ./patches
 
 RUN bun install --frozen-lockfile
 # Guarantee the workspace node_modules paths exist so later COPY steps never fail.
