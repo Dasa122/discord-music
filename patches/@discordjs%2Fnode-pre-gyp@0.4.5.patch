@@ -1,0 +1,53 @@
+diff --git a/lib/install.js b/lib/install.js
+index 95964808eba36cc20f46028372fefd76bef19ce6..7ca03492d5a0a95f927871ab5b22e91434ad66f2 100644
+--- a/lib/install.js
++++ b/lib/install.js
+@@ -69,15 +69,11 @@ function place_binary(uri, targetDir, opts, callback) {
+ 					log.info('install', 'unpacking %s', entry.path);
+ 				};
+ 
+-				dataStream.pipe(extract(targetDir, countExtractions)).on('error', (e) => {
+-					reject(e);
+-				});
+-				dataStream.on('end', () => {
+-					resolve(`extracted file count: ${extractions}`);
+-				});
+-				dataStream.on('error', (e) => {
+-					reject(e);
+-				});
++				extract(targetDir, countExtractions, dataStream)
++					.then(() => {
++						resolve(`extracted file count: ${extractions}`);
++					})
++					.catch(reject);
+ 			});
+ 		})
+ 		.then((text) => {
+@@ -90,11 +86,12 @@ function place_binary(uri, targetDir, opts, callback) {
+ 		});
+ }
+ 
+-function extract(to, onentry) {
++function extract(to, onentry, input) {
+ 	return tar.extract({
+ 		cwd: to,
+ 		strip: 1,
+ 		onentry,
++		input,
+ 	});
+ }
+ 
+@@ -119,10 +116,9 @@ function extract_from_local(from, targetDir, callback) {
+ 		callback();
+ 	}
+ 
+-	fs.createReadStream(from)
+-		.pipe(extract(targetDir, countExtractions))
+-		.on('close', afterExtract)
+-		.on('error', afterExtract);
++	extract(targetDir, countExtractions, fs.createReadStream(from))
++		.then(() => afterExtract())
++		.catch(afterExtract);
+ }
+ 
+ function do_build(gyp, argv, callback) {
