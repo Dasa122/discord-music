@@ -27,5 +27,8 @@
   "overrides": {
     "tar": "^8.0.2",
     "ws": "^8.23.0"
+  },
+  "patchedDependencies": {
+    "@discordjs/node-pre-gyp@0.4.5": "patches/@discordjs%2Fnode-pre-gyp@0.4.5.patch"
   }
 }
